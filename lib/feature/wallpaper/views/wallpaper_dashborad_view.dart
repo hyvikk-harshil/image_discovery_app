@@ -10,7 +10,7 @@ class WallpaperDashboardView extends GetView<WallpaperController> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    Get.put(WallpaperController());
+    //Get.put(WallpaperController());
    return Scaffold(
      appBar: AppBar(
        title: const Text("Image Discovery",

@@ -46,7 +46,7 @@ class WallpaperModel {
     }
     // Combine query parameters if any exist
     if (queryParams.isNotEmpty) {
-      finalUrl += "?" + queryParams.join("&$id");
+      finalUrl += "?${queryParams.join("&$id")}";
     }
     return finalUrl;
   }

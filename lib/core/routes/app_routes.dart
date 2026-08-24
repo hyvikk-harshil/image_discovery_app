@@ -27,7 +27,7 @@ class AppPages {
     GetPage(
       name: AppRoutes.favorites,
       page: () => const WallpaperFavoriteView(),
-      binding: WallpaperBinding(), // Reuses the same controller state!
+      binding: WallpaperBinding(),
     ),
   ];
 }
