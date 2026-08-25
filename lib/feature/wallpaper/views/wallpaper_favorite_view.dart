@@ -24,9 +24,9 @@ class WallpaperFavoriteView extends GetView<WallpaperController> {
         if (controller.favoriteWallpapers.isEmpty) {
           return Center(
             child: Column(
+              mainAxisAlignment: .center,
               children: [
                 const Icon(Icons.favorite_border, size: 64, color: Colors.grey),
-                SizedBox(height: size.height * 0016),
                 Text(
                   "No favorite added yet!",
                   style: TextStyle(color: Colors.grey, fontSize: 16),
