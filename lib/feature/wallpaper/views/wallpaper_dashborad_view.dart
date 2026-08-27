@@ -3,13 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import '../../../core/routes/app_routes.dart';
+import '../../../core/widgets/drawer/navigation_drawer.dart';
 import '../controllers/wallpaper_controller.dart';
+import '../models/navigation_bar_controller.dart';
 
 class WallpaperDashboardView extends GetView<WallpaperController> {
   const WallpaperDashboardView({super.key});
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+    final bottomNavigationControl = Get.find<NavigationBarController>();
     //Get.put(WallpaperController());
    return Scaffold(
      appBar: AppBar(
@@ -21,12 +24,10 @@ class WallpaperDashboardView extends GetView<WallpaperController> {
            icon: const Icon(Icons.favorite, color: Colors.red),
            onPressed: () => Get.toNamed(AppRoutes.favorites), // Navigates to favorites grid screen
          ),
-      /*   IconButton(
-           icon: Icon(Get.isDarkMode ? Icons.light_mode : Icons.dark_mode),
-           onPressed: () => controller.changeA  ppTheme(),
-         ),*/
+
        ],
      ),
+     drawer: NavDrawer(),
      body: Obx(() {
        if(controller.isLoadingFirstPage.value){
          return const Center(child: CircularProgressIndicator(),);
@@ -104,6 +105,28 @@ class WallpaperDashboardView extends GetView<WallpaperController> {
        );
      }
      ),
+
+     bottomNavigationBar: Obx((){
+       return Container(
+         clipBehavior: .hardEdge,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(15)
+        ),
+         child: NavigationBar(
+             height: size.height * 0.07,
+             backgroundColor: Colors.grey.shade300,
+             maintainBottomViewPadding: true,
+             indicatorColor: Colors.white,
+             selectedIndex: bottomNavigationControl.selectedIndex.value,
+             onDestinationSelected: (index) => bottomNavigationControl.changeTabIndex(index),
+             destinations: [
+               GestureDetector(
+                   onTap: (){Get.snackbar("Success", "message");},child: const NavigationDestination(icon: Icon(Icons.home_outlined),label: "Home",)),
+               const NavigationDestination(icon: Icon(Icons.card_giftcard),label: "Gift",),
+               const NavigationDestination(icon: Icon(Icons.no_crash),label: "PUC",),
+             ]),
+       );
+       })
    );
   }
 

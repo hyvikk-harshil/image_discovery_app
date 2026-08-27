@@ -69,7 +69,8 @@ class WallpaperDetailView extends StatelessWidget {
                       max: 10,
                       divisions: 10,
                       activeColor: Colors.deepPurpleAccent,
-                      inactiveColor: Colors.grey.shade800,                      label: wallpaper.blurValue.value.toString(),
+                      inactiveColor: Colors.grey.shade800,
+                      label: wallpaper.blurValue.value.toString(),
                       onChanged: (double newValue) {
                          wallpaper.blurValue.value = newValue.toInt();
                        },

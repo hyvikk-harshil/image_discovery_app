@@ -55,7 +55,7 @@ class WallpaperFavoriteView extends GetView<WallpaperController> {
                       CachedNetworkImage(
                         imageUrl: item.downloadUrl,
                         placeholder: (context, url) => Container(
-                          height: 150,
+                          height: size.height*0.5,
                           color: Colors.grey.shade300,
                           child: const Center(
                             child: CircularProgressIndicator(),

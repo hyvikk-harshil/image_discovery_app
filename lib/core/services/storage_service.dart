@@ -5,7 +5,6 @@ class StorageService extends GetxService {
   final _box = GetStorage();
 
   //database keys
-  static const _themeKey = "isDarkMode";
   static const _favoritesKey = "favoriteIds";
 
   //reactive list to track globally favorite image ids

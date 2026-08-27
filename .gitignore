@@ -62,6 +62,7 @@ android/**/.idea
 android/**/.gradle
 android/**/local.properties
 android/**/project.properties
+android/key.properties
 
 # Build artifacts
 build/

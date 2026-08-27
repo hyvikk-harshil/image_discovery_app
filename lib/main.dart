@@ -18,6 +18,9 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       initialRoute: AppRoutes.dashboard,
       getPages: AppPages.routes,
+
+      theme: ThemeData.light(),
+      darkTheme: ThemeData.dark(),
     );
   }
 }
